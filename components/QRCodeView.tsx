@@ -5,9 +5,8 @@ import QRCode from "qrcode";
 
 type Mode = "https" | "base64" | "canvas";
 
-// HTTPS 模式：公开 API 动态生成 QR 码图片（测试外部 HTTPS 资源加载）
-const HTTPS_QR_URL =
-  "https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=https%3A%2F%2Fapple.co%2F47KUj0q&format=png";
+// HTTPS 模式：从 Next.js public 目录加载同一张 QR 码图片（测试 HTTP 图片资源加载能力）
+const HTTPS_QR_URL = "/qr-code.png";
 
 // Canvas / Base64 模式的目标 URL
 const QR_TARGET_URL = "https://apple.co/47KUj0q";
@@ -169,7 +168,7 @@ export default function QRCodeView() {
           lineHeight: 1.6,
         }}
       >
-        {mode === "https" && "通过标准 HTTPS 请求从外部服务器加载 PNG 图片，验证当前环境能否正常访问公网资源。"}
+        {mode === "https" && "从服务器以标准 HTTP/HTTPS 方式请求加载 PNG 图片，验证当前环境是否支持网络图片资源加载。"}
         {mode === "base64" && "将 QR 码以 Base64 编码嵌入 Data URI，无需网络请求，验证当前环境是否支持内联 Data URI 协议渲染图片。"}
         {mode === "canvas" && "使用浏览器原生 Canvas 2D API 在本地绘制 QR 码，完全不依赖网络，验证前端绘图能力是否可用。"}
       </p>
