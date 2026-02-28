@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Auth0Provider } from "@auth0/nextjs-auth0/client";
 
 export const metadata: Metadata = {
   title: "统一认证测试中心",
@@ -13,7 +14,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN">
-      <body>{children}</body>
+      <body>
+        <Auth0Provider>{children}</Auth0Provider>
+      </body>
     </html>
   );
 }
